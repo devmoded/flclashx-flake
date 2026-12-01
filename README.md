@@ -2,11 +2,11 @@
 
 Неофициальный Nix flake для [FlClashX](https://github.com/pluralplay/FlClashX)
 (форк FlClash): пакет, overlay и модуль NixOS с поддержкой TUN. Не связан с
-авторами FlClashX. Текущая версия — **0.5.8**.
+авторами FlClashX. Текущая версия — **0.5.9**.
 
 > [!NOTE]
 > Flake для FlClashX 0.4.x написан с помощью Claude Sonnet 5.5 High.
-> Порт на 0.5.8 выполнен с помощью DeepSeek v4.1 Flash.
+> Порт на 0.5.x выполнен с помощью DeepSeek v4.1 Flash.
 
 ## Требования
 

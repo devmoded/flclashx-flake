@@ -2,7 +2,7 @@
   description = "FlClashX (pluralplay fork of FlClash) for NixOS: package, overlay and NixOS module with TUN support";
 
   inputs = {
-    # FlClashX 0.5.8 builds with the Flutter 3.47 toolchain (language version
+    # FlClashX 0.5.9 builds with the Flutter 3.47 toolchain (language version
     # >= 3.10.0 in its pubspec.yaml), which is available on nixos-unstable.
     # Override with `inputs.nixpkgs.follows` in your own flake to reuse your
     # system nixpkgs.
@@ -11,7 +11,7 @@
     # Upstream sources. Pinned by flake.lock; bump with:
     #   nix flake update flclashx-src
     flclashx-src = {
-      url = "github:pluralplay/FlClashX/v0.5.8";
+      url = "github:pluralplay/FlClashX/v0.5.9";
       flake = false;
     };
   };
@@ -44,14 +44,16 @@
         launch_at_startup = "sha256-vr679QsLuIYyW9gaAHA4Uya4f6spWHViijDJSEnfrPw=";
       };
 
-      # "version: 0.5.8+2026111801" -> "0.5.8"
+      # "version: 0.5.9+2026113001" -> "0.5.9"
       version =
         let
           line = lib.findFirst (l: lib.hasPrefix "version:" l) "version: 0.0.0" (
             lib.splitString "\n" (builtins.readFile "${flclashx-src}/pubspec.yaml")
           );
         in
-        builtins.head (lib.splitString "+" (lib.removePrefix "version:" (lib.replaceStrings [ " " ] [ "" ] line)));
+        builtins.head (
+          lib.splitString "+" (lib.removePrefix "version:" (lib.replaceStrings [ " " ] [ "" ] line))
+        );
 
       # Read a scalar out of build_config.yaml without a YAML parser:
       #   core_version: v1.19.34  ->  v1.19.34
@@ -346,7 +348,7 @@
           # nixpkgs takes pubspec.lock's `sdks.dart` as the *root package's*
           # language version. Pub writes the minimum required by the locked
           # dependency set there (3.13.2), while the root pubspec.yaml declares
-          # >=3.10.0, and 0.5.8's source uses the `final` parameter modifier that
+          # >=3.10.0, and 0.5.9's source uses the `final` parameter modifier that
           # Dart 3.13 rejects. Use the root package's real language version.
           lock = lib.importJSON (
             pkgs.runCommand "flclashx-pubspec-lock" { nativeBuildInputs = [ pkgs.yq ]; } ''
@@ -415,11 +417,7 @@
 
           # The helper does chmod 0660 but not chown: the socket group is the
           # helper process' primary group, so the unit sets Group to this.
-          ownerGroup =
-            if owner == null then
-              "users"
-            else
-              config.users.users.${owner}.group or "users";
+          ownerGroup = if owner == null then "users" else config.users.users.${owner}.group or "users";
 
           # With TUN, DNS replies hijacked by the core come back on the TUN
           # device with a LAN source address (e.g. the router), which the NixOS

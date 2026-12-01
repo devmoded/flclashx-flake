@@ -3,16 +3,16 @@
     "flclashx-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1794967214,
-        "narHash": "sha256-j3e4T2Lw7g0d1t8zK7uIKxymU4yWtRqETj9VIzjbBZU=",
+        "lastModified": 1796000957,
+        "narHash": "sha256-KC20P9CxOW28U30I0/Li3MtspOPFgrlv4jKmH8P3E2U=",
         "owner": "pluralplay",
         "repo": "FlClashX",
-        "rev": "ee0160c908d31e0f82af3ed0df40c68aca2e261c",
+        "rev": "42a35dca9d54214fe59c1cbfee11cd425116b272",
         "type": "github"
       },
       "original": {
         "owner": "pluralplay",
-        "ref": "v0.5.8",
+        "ref": "v0.5.9",
         "repo": "FlClashX",
         "type": "github"
       }

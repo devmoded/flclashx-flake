@@ -1,8 +1,8 @@
 # AGENTS.md — FlClashX flake
 
 Заметки и правила для агентов, которые будут поддерживать этот flake.
-Порт с **0.4.2** на **0.5.x** выполнен в ветке `port/0.5.8`; текущая
-закреплённая версия — FlClashX **v0.5.8**.
+Порт с **0.4.2** на **0.5.x** выполнен; текущая закреплённая версия —
+FlClashX **v0.5.9**.
 
 > **Статус:** порт выполнен; пакет собирается, проверки из §7 проходят.
 > Живой прогон на NixOS выполнен: GUI стартует (в том числе на Wayland), TUN
@@ -66,7 +66,7 @@ FlClashX 0.5.x сменил модель привилегий и сборки:
   настройки приложения, поведение ядра, особенности сети).
 - `flake.lock`:
   - `nixpkgs` → `02c087f3fe673c9e317f206a627cb6b910336dbe` (nixos-unstable);
-  - `flclashx-src` → `pluralplay/FlClashX@ee0160c9...` (`v0.5.8`).
+  - `flclashx-src` → `pluralplay/FlClashX@42a35dca...` (`v0.5.9`).
 - Пакеты: `flclashx` (по умолчанию), `flclashx-core`, `flclashx-helper`,
   `flclashx-rust-api`. У приложения есть
   `passthru = { core; helper; rustApi; }`.
@@ -80,8 +80,8 @@ FlClashX 0.5.x сменил модель привилегий и сборки:
 
 ## 3. Закреплённая версия upstream
 
-- Тег `v0.5.8`, коммит `ee0160c908d31e0f82af3ed0df40c68aca2e261c`.
-- `pubspec.yaml`: `version: 0.5.8+2026111801`,
+- Тег `v0.5.9`, коммит `42a35dca9d54214fe59c1cbfee11cd425116b272`.
+- `pubspec.yaml`: `version: 0.5.9+2026113001`,
   `environment.sdk: '>=3.10.0 <4.0.0'`.
 - `pubspec.lock`: `sdks.dart = ">=3.13.2 <4.0.0"`, `sdks.flutter = ">=3.47.2"`.
 - `build_config.yaml`:
@@ -101,8 +101,13 @@ FlClashX 0.5.x сменил модель привилегий и сборки:
 - `core/go.mod`: `module core`, `go 1.26.0`, локальный `replace` на
   `./third_party/sing-tun`. Main-пакет — `./cmd/core`, **не** корень `core/`.
 
-Между 0.5.7 и 0.5.8 build-система не менялась; `v0.5.9-pre.1` — prerelease,
-не использовать как «стабильную».
+Между 0.5.8 и 0.5.9 build-система не менялась: те же `build_config.yaml`
+(core v1.19.34), `Cargo.lock` и ограничения Flutter/Dart; `go.sum` не
+изменился, а в `core/go.mod` только `golang.org/x/sys` стал прямой
+зависимостью. Поэтому хэши в §6 те же. В 0.5.9 для Linux важен фикс EACCES:
+ядро, запущенное helper'ом, снова подключается к приложению (на время
+`dial` выставляется `fsuid` реального пользователя, см.
+`core/dial_socket_linux.go`).
 
 ---
 
@@ -166,9 +171,10 @@ bundle `libclash/linux/{FlClashCore,FlClashXHelperService,manifest.json}`,
 ### 4.5 Языковая версия Dart
 
 nixpkgs берёт `sdks.dart` из `pubspec.lock` как language version **корневого**
-пакета, а pub пишет туда минимум зависимостей (`>=3.13.2`). В 0.5.8 есть
-`final`-модификаторы параметров, которые Dart 3.13 отвергает, а язык 3.10 —
-принимает. Поэтому в `mkApp`:
+пакета, а pub пишет туда минимум зависимостей (`>=3.13.2`). В исходниках
+есть `final`-модификаторы параметров (например,
+`lib/views/profiles/custom/{groups,rules}.dart`), которые Dart 3.13
+отвергает, а язык 3.10 — принимает. Поэтому в `mkApp`:
 
 ```nix
 lock = lib.importJSON (pkgs.runCommand "flclashx-pubspec-lock" { nativeBuildInputs = [ pkgs.yq ]; } ''
@@ -241,7 +247,7 @@ pubspecLock = lock // { sdks = lock.sdks // { dart = ">=3.10.0 <4.0.0"; }; };
 
 ## 6. Хэши
 
-В `flake.nix` (все посчитаны под v0.5.8 / закреплённый nixpkgs):
+В `flake.nix` (актуальны для v0.5.9 / закреплённого nixpkgs):
 
 | Что                              | Значение                                              |
 | -------------------------------- | ----------------------------------------------------- |
@@ -271,7 +277,7 @@ nix flake check          # только eval outputs; `checks` не опреде
 Сам модуль проверяется только подключением к тестовой конфигурации NixOS
 (`nixos-rebuild build` или `nix eval` на `system.build.toplevel.drvPath`).
 
-Проверено на 0.5.8:
+Проверено на 0.5.9:
 
 - `manifest.json` == `sha256sum $out/app/flclashx/FlClashCore` == SHA,
   встроенный в helper (`grep -a` по бинарнику);
@@ -321,9 +327,10 @@ nix flake check          # только eval outputs; `checks` не опреде
    `checkReversePath` не выставлен в `false` (тогда исключение не нужно).
 6. **Strip/манифест** — любой strip/patchelf ядра ломает helper; проверять
    финальный store-путь после изменений в сборке.
-7. **Rust-версия** — upstream пинит канал в `rust-toolchain.toml`; в Nix
-   используется rustc из nixpkgs (1.99.0). При обновлении upstream проверить
-   `Cargo.lock` и API.
+7. **Rust-версия** — upstream пинит канал в
+   `plugins/rust_api/rust/rust-toolchain.toml` (сейчас 1.99.0); в Nix
+   используется rustc из nixpkgs (1.99.0, совпадает). При обновлении
+   upstream проверить этот файл, `Cargo.lock` и API.
 
 ---
 
