@@ -11,7 +11,7 @@
     # Upstream sources. Pinned by flake.lock; bump with:
     #   nix flake update flclashx-src
     flclashx-src = {
-      url = "github:pluralplay/FlClashX/v0.5.9";
+      url = "github:flclashx/FlClashX/v0.5.11";
       flake = false;
     };
   };
@@ -109,7 +109,7 @@
 
           meta = {
             description = "Mihomo-based core of FlClashX";
-            homepage = "https://github.com/pluralplay/FlClashX";
+            homepage = "https://github.com/flclashx/FlClashX";
             license = lib.licenses.gpl3Only;
             mainProgram = coreName;
             platforms = systems;
@@ -145,7 +145,7 @@
 
           meta = {
             description = "Privileged helper of FlClashX (starts the core for TUN mode)";
-            homepage = "https://github.com/pluralplay/FlClashX";
+            homepage = "https://github.com/flclashx/FlClashX";
             license = lib.licenses.gpl3Only;
             mainProgram = helperName;
             platforms = systems;
@@ -172,7 +172,7 @@
 
           meta = {
             description = "Rust API library of FlClashX (IPC, hotkeys, JS scripts, editor)";
-            homepage = "https://github.com/pluralplay/FlClashX";
+            homepage = "https://github.com/flclashx/FlClashX";
             license = lib.licenses.gpl3Only;
             platforms = systems;
           };
@@ -331,7 +331,7 @@
 
           meta = {
             description = "Fork of FlClash: multi-platform proxy client based on Mihomo, open source and ad-free";
-            homepage = "https://github.com/pluralplay/FlClashX";
+            homepage = "https://github.com/flclashx/FlClashX";
             license = lib.licenses.gpl3Only;
             mainProgram = "FlClashX";
             platforms = systems;

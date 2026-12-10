@@ -1,8 +1,8 @@
 # flclashx-flake
 
-Неофициальный Nix flake для [FlClashX](https://github.com/pluralplay/FlClashX)
+Неофициальный Nix flake для [FlClashX](https://github.com/flclashx/FlClashX)
 (форк FlClash): пакет, overlay и модуль NixOS с поддержкой TUN. Не связан с
-авторами FlClashX. Текущая версия — **0.5.9**.
+авторами FlClashX. Текущая версия — **0.5.11**.
 
 > [!NOTE]
 > Flake для FlClashX 0.4.x написан с помощью Claude Sonnet 5.5 High.
@@ -142,7 +142,7 @@ sudo nixos-rebuild switch --flake .#ХОСТ
 
 ## Благодарности
 
-- [FlClashX](https://github.com/pluralplay/FlClashX) — upstream-проект
+- [FlClashX](https://github.com/flclashx/FlClashX) — upstream-проект
 - [FlClash](https://github.com/chen08209/FlClash) — родительский проект
 - [MetaCubeX/mihomo](https://github.com/MetaCubeX/mihomo) — Go-ядро
 - [MetaCubeX/sing-tun](https://github.com/MetaCubeX/sing-tun) — TUN-стек
@@ -151,7 +151,7 @@ sudo nixos-rebuild switch --flake .#ХОСТ
   связка Dart и Rust (`librust_api.so`)
 - [launch_at_startup](https://github.com/chen08209/launch_at_startup) — форк,
   используемый FlClashX для автозапуска
-- [`flake.nix` из FlClashX PR #118 от endotrizine](https://github.com/pluralplay/FlClashX/pull/118)
+- [`flake.nix` из FlClashX PR #118 от endotrizine](https://github.com/flclashx/FlClashX/pull/118)
 - [`package.nix` клиента Throne из nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/pkgs/by-name/th/throne/package.nix)
 - [`throne.nix` из nixpkgs](https://github.com/NixOS/nixpkgs/blob/nixos-26.05/nixos/modules/programs/throne.nix)
 - [`YeFaDa/flclash-nix`](https://github.com/YeFaDa/flclash-nix) — рецепт

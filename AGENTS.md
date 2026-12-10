@@ -2,7 +2,7 @@
 
 Заметки и правила для агентов, которые будут поддерживать этот flake.
 Порт с **0.4.2** на **0.5.x** выполнен; текущая закреплённая версия —
-FlClashX **v0.5.9**.
+FlClashX **v0.5.11**.
 
 > **Статус:** порт выполнен; пакет собирается, проверки из §7 проходят.
 > Живой прогон на NixOS выполнен: GUI стартует (в том числе на Wayland), TUN
@@ -66,7 +66,7 @@ FlClashX 0.5.x сменил модель привилегий и сборки:
   настройки приложения, поведение ядра, особенности сети).
 - `flake.lock`:
   - `nixpkgs` → `02c087f3fe673c9e317f206a627cb6b910336dbe` (nixos-unstable);
-  - `flclashx-src` → `pluralplay/FlClashX@42a35dca...` (`v0.5.9`).
+  - `flclashx-src` → `flclashx/FlClashX@42a35dca...` (`v0.5.9`).
 - Пакеты: `flclashx` (по умолчанию), `flclashx-core`, `flclashx-helper`,
   `flclashx-rust-api`. У приложения есть
   `passthru = { core; helper; rustApi; }`.
@@ -336,7 +336,7 @@ nix flake check          # только eval outputs; `checks` не опреде
 
 ## 9. Полезные ссылки
 
-- Upstream: <https://github.com/pluralplay/FlClashX>
+- Upstream: <https://github.com/flclashx/FlClashX>
 - Рецепт-образец: <https://github.com/YeFaDa/flclash-nix>
   - `pkgs/flclash/package.nix`, `modules/flclash.nix`, `pkgs/flclash/update.sh`
 - FlClash (родительский проект): <https://github.com/chen08209/FlClash>

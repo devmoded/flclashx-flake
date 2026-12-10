@@ -3,27 +3,27 @@
     "flclashx-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1796000957,
-        "narHash": "sha256-KC20P9CxOW28U30I0/Li3MtspOPFgrlv4jKmH8P3E2U=",
-        "owner": "pluralplay",
+        "lastModified": 1796631596,
+        "narHash": "sha256-gVcr1C0WKc2rGEO5OAweCixM5Mck3KP/oAN7pYsFpW0=",
+        "owner": "flclashx",
         "repo": "FlClashX",
-        "rev": "42a35dca9d54214fe59c1cbfee11cd425116b272",
+        "rev": "14c5aa18b42210900524cbe13c2e33b29382e000",
         "type": "github"
       },
       "original": {
-        "owner": "pluralplay",
-        "ref": "v0.5.9",
+        "owner": "flclashx",
+        "ref": "v0.5.11",
         "repo": "FlClashX",
         "type": "github"
       }
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1792502884,
-        "narHash": "sha256-IoNisKcGbUjdd45qCqywGMCYmZ5EnkxezvLII0FWwNA=",
+        "lastModified": 1796541329,
+        "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
         "owner": "NixOS",
         "repo": "nixpkgs",
-        "rev": "02c087f3fe673c9e317f206a627cb6b910336dbe",
+        "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
         "type": "github"
       },
       "original": {
